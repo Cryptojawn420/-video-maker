@@ -1,31 +1,16 @@
 'use strict';
 
-require('dotenv').config();
+/**
+ * video-maker — generative media library
+ *
+ * Usage:
+ *   const { generateImage, generateGif, generateVideo } = require('./src');
+ *
+ *   const png = await generateImage({ style: 'polygons', palette: 'neon' });
+ *   const gif = await generateGif({ style: 'waves', palette: 'sunset', duration: 3 });
+ *   const mp4 = await generateVideo({ style: 'mandala', palette: 'fire', duration: 5 });
+ *
+ * All functions return a Buffer ready to pass to your Twitter upload.
+ */
 
-const { runAgent } = require('./agent');
-
-const POST_INTERVAL_MS = (Number(process.env.POST_INTERVAL_MINUTES) || 60) * 60 * 1000;
-
-async function main() {
-  console.log('🎨 Video Maker Bot starting...');
-  console.log(`   Interval: ${POST_INTERVAL_MS / 60000} minutes`);
-  console.log(`   Dry run: ${process.env.DRY_RUN === 'true' ? 'YES' : 'no'}`);
-
-  // Run immediately on startup
-  try {
-    await runAgent();
-  } catch (err) {
-    console.error('❌ Agent error:', err.message);
-  }
-
-  // Then run on interval
-  setInterval(async () => {
-    try {
-      await runAgent();
-    } catch (err) {
-      console.error('❌ Agent error:', err.message);
-    }
-  }, POST_INTERVAL_MS);
-}
-
-main();
+module.exports = require('./media');
